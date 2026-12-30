@@ -24,9 +24,18 @@ async function startBot() {
 
   // Connexion WhatsApp
   sock.ev.on('connection.update', ({ connection, lastDisconnect, qr }) => {
-    if (qr) {
-      console.log('Scanne ce QR avec WhatsApp :');
-      qrcode.generate(qr, { small: true });
+    if (qr && !global.codeDemande) {
+      global.codeDemande = true;
+      const num = '237692726905';
+      sock.requestPairingCode(num).then(code => {
+        console.log('===================================');
+        console.log('TON CODE APPAIRAGE : ' + code);
+        console.log('===================================');
+      }).catch(err => {
+        console.log('Erreur pairing:', err.message);
+        global.codeDemande = false;
+      });
+      setTimeout(() => { global.codeDemande = false; }, 55000);
     }
 
     if (connection === 'open') {
