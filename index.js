@@ -17,7 +17,7 @@ async function startBot() {
     auth: state,
     logger: pino({ level: 'silent' }),
     printQRInTerminal: false,
-    markOnlineOnConnect: false
+    markOnlineOnConnect: false, qrTimeout: 180000
   });
 
   sock.ev.on('creds.update', saveCreds);
@@ -33,9 +33,7 @@ async function startBot() {
         console.log('===================================');
       }).catch(err => {
         console.log('Erreur pairing:', err.message);
-        global.codeDemande = false;
       });
-      setTimeout(() => { global.codeDemande = false; }, 55000);
     }
 
     if (connection === 'open') {
